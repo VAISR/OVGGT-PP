@@ -1,0 +1,53 @@
+# Long-horizon backend (LHOB) configuration used for KITTI Odometry.
+
+Weights:
+  OVGGTPP_CKPT: ckpt/checkpoints.pth     # StreamVGGT checkpoint
+  SALAD: ckpt/dino_salad.ckpt          # SALAD checkpoint for loop detection
+
+Model:
+  chunk_size: 50
+  overlap: 25
+  preprocess_mode: crop                # resize to width 518
+
+  # OVGGT++ front-end applied to every chunk (see src/ovggtpp/models/ovggtpp.py).
+  frontend:
+    fcra_budget: 150000
+    ssc_budget: 50000
+    fcra_anchor_policy: static
+    fcra_recent_full: false
+    fcra_displaced: demote
+    spatial_alpha: 0.5
+    importance_weight: 0.5
+
+  # Chunk alignment: robust (IRLS + Huber) weighted fit on the overlap point maps.
+  align_lib: torch                     # torch | triton | numba | numpy
+  align_method: scale+se3              # scale+se3 | sim3 | se3
+  IRLS:
+    delta: 0.1
+    max_iters: 5
+    tol: 1e-9
+
+  loop_enable: true
+  loop_chunk_size: 20
+
+  seam_smoothing_mode: gaussian        # gaussian | off
+  gaussian_sigma_t: 10.0
+  gaussian_sigma_r: 4.0
+
+  delete_temp_files: true
+  Pointcloud_Save:
+    sample_ratio: 0.015
+    conf_threshold_coef: 0.75
+
+Loop:
+  SALAD:
+    image_size: [336, 336]
+    batch_size: 32
+    similarity_threshold: 0.85
+    top_k: 5
+    use_nms: true
+    nms_threshold: 25
+  SIM3_Optimizer:
+    lang_version: python               # python | cpp
+    max_iterations: 30
+    lambda_init: 1e-6
