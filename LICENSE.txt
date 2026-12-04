@@ -1,6 +1,17 @@
-Copyright [2025–present] 
+Copyright (c) 2026 The OVGGT++ Authors
 
-StreamVGGT is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 License.  
+OVGGT++ is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike
+4.0 International License (CC BY-NC-SA 4.0), the full text of which is given below.
+It builds on StreamVGGT and OVGGT, which are released under the same license.
+
+Third-party components keep their original licenses:
+  - src/lhob/loop_utils and src/lhob/fastloop (from Depth Anything 3):
+    Apache License 2.0, see src/lhob/loop_utils/LICENSE
+  - src/lhob/loop_utils/salad/dinov2 (DINOv2):
+    Apache License 2.0, see src/lhob/loop_utils/salad/dinov2/LICENSE
+  - src/croco (CroCo): CC BY-NC-SA 4.0, see src/croco/LICENSE
+
+=======================================================================
 
 Attribution-NonCommercial-ShareAlike 4.0 International
 

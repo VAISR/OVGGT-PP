@@ -1,7 +1,5 @@
 # OVGGT++: Stable KV-Cache Retention for Constant-Cost Streaming Visual Geometry
 
-**Si-Yu Lu, Po-Ting Chen, Hui-Che Hsu, Sin-Ye Jhong, Shang-Lin Li, Wen-Huang Cheng, Yung-Yao Chen**
-
 Paper (coming soon) | Project Page (coming soon) | [BLS-20K Dataset](https://huggingface.co/datasets/VAISR/BLS-20K)
 
 OVGGT++ is a training-free streaming 3D reconstruction framework that runs on arbitrarily long videos with constant memory and compute. It combines two cache retention mechanisms:
